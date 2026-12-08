@@ -1,6 +1,6 @@
 /* Service worker: guarda só os arquivos do app (código, estilos, ícones) para abrir rápido e offline.
    Nunca guarda respostas do Google (dados das planilhas ou login). */
-const VERSION = "maestro-v1";
+const VERSION = "maestro-v2";
 const SHELL = ["./", "app.css", "config.js", "core.js", "tema.js", "extras.js", "icones.js",
   "app/", "app/manifest.webmanifest", "modules/maestro.js", "icons/maestro-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
